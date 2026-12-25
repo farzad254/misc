@@ -18,16 +18,13 @@
     table.cal th { background: var(--header); border: 2px solid #000; padding: 6px 2px; font-size: 0.8rem; }
     table.cal td { border: 2px solid #000; height: 54px; vertical-align: top; padding: 4px 6px; font-size: 0.9rem; background: #fff; }
     table.cal td.blue { background: var(--blue); }
-    table.cal td.gold { background: var(--gold); }
-    .mobile-only { display: none; }
+	.day-short { display: none; }
 
-    @media (max-width: 960px) {
-      .strip { grid-template-columns: 1fr; }
-      .strip.mode-single .month-card:not(.center) { display: none; }
-      .mobile-only { display: inline-block; }
-      table.cal td { height: 44px; }
+    @media (max-width: 768px) and (orientation: portrait) {
+      .day-full { display: none; }
+      .day-short { display: inline; }
     }
-  </style>
+	</style>
 </head>
 <body>
   <div class="toolbar">
@@ -46,7 +43,15 @@
 	]);
 
     const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-    const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+	const DAYS = [
+	  ["Sunday", "Sun"],
+	  ["Monday", "Mon"],
+	  ["Tuesday", "Tue"],
+	  ["Wednesday", "Wed"],
+	  ["Thursday", "Thu"],
+	  ["Friday", "Fri"],
+	  ["Saturday", "Sat"]
+	];
     const pad = n => String(n).padStart(2, "0");
 
     const now = new Date();
@@ -65,8 +70,11 @@
 
       const table = document.createElement("table");
       table.className = "cal";
-      table.innerHTML = `<thead><tr>${DAYS.map(d => `<th>${d}</th>`).join("")}</tr></thead>`;
-
+	  table.innerHTML = `<thead><tr>${
+		DAYS.map(([full, short]) =>
+			`<th><span class="day-full">${full}</span><span class="day-short">${short}</span></th>`
+		).join("")
+	  }</tr></thead>`;
       const tbody = document.createElement("tbody");
       const firstDow = new Date(y, m, 1).getDay();
       const daysInMonth = new Date(y, m + 1, 0).getDate();
