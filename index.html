@@ -44,6 +44,11 @@
 		.day-short { display: inline; }
 	  }
 	}
+	
+	table.cal td.today {
+	  color: #d00000;
+	  font-weight: 700;
+	}
 	</style>
 </head>
 <body>
@@ -78,7 +83,9 @@
     let year = now.getFullYear();
     let month = now.getMonth(); // 0..11
 
-    function shiftMonth(y, m, delta) {
+	const todayKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    
+	function shiftMonth(y, m, delta) {
       const d = new Date(y, m + delta, 1);
       return [d.getFullYear(), d.getMonth()];
     }
@@ -107,11 +114,12 @@
           if ((r === 0 && c < firstDow) || day > daysInMonth) {
             td.textContent = "";
 			} else {
-            const key = `${y}-${pad(m + 1)}-${pad(day)}`;
-            if (BLUE_DATES.has(key)) td.classList.add("blue");
-            td.textContent = day;
-            day++;
-          }
+					const key = `${y}-${pad(m + 1)}-${pad(day)}`;
+					if (BLUE_DATES.has(key)) td.classList.add("blue");
+					if (key === todayKey) td.classList.add("today");
+					td.textContent = day;
+					day++;
+				  }
           tr.appendChild(td);
         }
         tbody.appendChild(tr);
