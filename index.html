@@ -20,10 +20,24 @@
     table.cal td.blue { background: var(--blue); }
 	.day-short { display: none; }
 
-    @media (max-width: 768px) and (orientation: portrait) {
-      .day-full { display: none; }
-      .day-short { display: inline; }
-    }
+	@media (max-width: 960px) {
+	  .strip {
+		grid-template-columns: 1fr;
+		min-width: 0;
+	  }
+	  .strip.mode-single .month-card:not(.center) {
+		display: none;
+	  }
+	  .strip.mode-stacked .month-card {
+		display: block;
+	  }
+	  .mobile-only {
+		display: inline-block;
+	  }
+	  table.cal td {
+		height: 44px;
+	  }
+	}	
 	</style>
 </head>
 <body>
