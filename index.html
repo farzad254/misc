@@ -37,7 +37,13 @@
 	  table.cal td {
 		height: 44px;
 	  }
-	}	
+
+	  /* Swap to short names on phones in portrait */
+	  @media (orientation: portrait) {
+		.day-full { display: none; }
+		.day-short { display: inline; }
+	  }
+	}
 	</style>
 </head>
 <body>
