@@ -84,11 +84,11 @@
 
       const table = document.createElement("table");
       table.className = "cal";
-	  table.innerHTML = `<thead><tr>${
-		DAYS.map(([full, short]) =>
+		table.innerHTML = `<thead><tr>${
+		  DAYS.map(([full, short]) =>
 			`<th><span class="day-full">${full}</span><span class="day-short">${short}</span></th>`
-		).join("")
-	  }</tr></thead>`;
+		  ).join("")
+		}</tr></thead>`;
       const tbody = document.createElement("tbody");
       const firstDow = new Date(y, m, 1).getDay();
       const daysInMonth = new Date(y, m + 1, 0).getDate();
